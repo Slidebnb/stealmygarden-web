@@ -1,0 +1,230 @@
+/* Steal My Garden – Webseite (Stil „Diebesnacht“). Werte nach landing-page-design (Spacing 4/8/12/16/24/32/48/64/96). */
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  --nacht:#0F1B33; --nacht2:#131F3B; --nacht3:#0A1328; --rand:#22305A;
+  --gold:#F5C451; --gold2:#FFD97A; --rot:#D93A22; --rot2:#B92E19;
+  --creme:#FBF7EE; --creme2:#FFF6DA; --text:#FFFFFF; --text2:#C9D0E4; --text3:#8F9AB8;
+  --dunkel:#1F2A1C; --dunkel2:#4A5547;
+  --kurve:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:"Poppins",system-ui,sans-serif;background:var(--nacht);color:var(--text);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+h1,h2,h3{text-wrap:balance;margin:0}
+p,li{text-wrap:pretty}
+a{color:var(--gold)}
+a:hover{color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-64px;background:var(--gold);color:var(--nacht);padding:8px 12px;border-radius:8px;font-weight:600;z-index:50;text-decoration:none}
+.skip:focus{top:16px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.schmal{max-width:800px}
+.eyebrow{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
+.h2{font-size:36px;line-height:40px;font-weight:700}
+@media (min-width:768px){.h2{font-size:48px;line-height:1.1}}
+.lead{font-size:18px;line-height:28px;color:var(--text2);margin:0}
+.kopf{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-bottom:48px}
+.kopf .lead{max-width:560px}
+section{padding:96px 0}
+.dunkler{background:var(--nacht2)}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:16px;line-height:24px;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--kurve),background-color .3s var(--kurve),box-shadow .3s var(--kurve)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn-rot{background:var(--rot);color:#fff;box-shadow:0 8px 32px rgba(217,58,34,.45)}
+.btn-rot:hover{background:var(--rot2);color:#fff}
+.btn-gold{background:var(--gold);color:var(--nacht)}
+.btn-gold:hover{background:var(--gold2);color:var(--nacht)}
+.btn-glas{background:rgba(15,27,51,.6);border-color:rgba(255,255,255,.5);color:#fff}
+.btn-glas:hover{color:#fff;border-color:#fff}
+.btn-linie{border-color:var(--dunkel);color:var(--dunkel)}
+.btn-linie:hover{background:var(--dunkel);color:#fff}
+.btn-klein{font-size:14px;line-height:20px;padding:8px 16px}
+.btn svg{width:20px;height:20px;flex:0 0 20px}
+
+/* Navigation */
+.nav{position:sticky;top:16px;z-index:20;display:flex;justify-content:center;padding:0 16px;height:0}
+.nav-leiste{transition:transform .5s var(--kurve),opacity .3s var(--kurve);display:flex;align-items:center;gap:24px;height:fit-content;padding:8px 8px 8px 24px;background:rgba(15,27,51,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(245,196,81,.25);border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.marke{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.marke img{width:32px;height:32px;border-radius:8px}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:14px;line-height:20px;color:#E6EAF5;text-decoration:none;transition:color .3s var(--kurve)}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--gold)}
+@media (max-width:760px){.nav-links{display:none}.nav-leiste{gap:12px;padding-left:16px;background:rgba(15,27,51,.92)}}
+/* Handy 16.12.: Leiste verschwindet beim Runterscrollen (verdeckt keine Überschriften) und kommt beim Hochscrollen zurück */
+.nav.weg .nav-leiste{transform:translateY(-140%);opacity:0;pointer-events:none}
+
+/* Start */
+.hero{position:relative;min-height:760px;display:flex;align-items:center;overflow:hidden;padding:0}
+.hero-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero-schleier{position:absolute;inset:0;background:rgba(10,19,40,.55)}
+@media (min-width:900px){.hero-schleier{background:rgba(10,19,40,.35)}}
+.hero-inhalt{position:relative;padding-top:128px;padding-bottom:96px;width:100%}
+.hero-text{max-width:680px;display:flex;flex-direction:column;gap:24px;text-shadow:0 2px 16px rgba(10,18,36,.9)}
+.pille{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:rgba(15,27,51,.8);border:1px solid rgba(245,196,81,.4);color:var(--gold);font-size:14px;line-height:20px;font-weight:600;padding:4px 12px;border-radius:999px;text-shadow:none}
+.punkt{width:8px;height:8px;border-radius:999px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.hero h1{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-.02em}
+@media (min-width:640px){.hero h1{font-size:60px;line-height:1}}
+.hero h1 span{color:var(--gold)}
+.hero .lead{color:#E6EAF5;max-width:680px}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:16px;align-items:center;text-shadow:none}
+.beweis{margin:0;font-size:14px;line-height:20px;color:#E6EAF5}
+.beweis b{color:var(--gold)}
+
+/* Glühwürmchen-Trenner */
+.spur{display:flex;justify-content:center;padding-top:32px}
+.spur svg{filter:drop-shadow(0 0 6px rgba(245,196,81,.8))}
+
+/* Karten */
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.karte{background:var(--creme);color:var(--dunkel);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:16px;box-shadow:0 16px 48px rgba(0,0,0,.35);transition:transform .5s var(--kurve)}
+.karte:hover{transform:translateY(-4px)}
+.karte img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#d9d2c0}
+.karte-text{padding:0 12px 16px;display:flex;flex-direction:column;gap:8px}
+.karte h3{font-size:24px;line-height:32px;font-weight:600}
+.karte p{margin:0;color:var(--dunkel2)}
+.hinweis{margin:24px 0 0;text-align:center;font-size:12px;line-height:16px;color:var(--text3)}
+
+/* Leitsatz */
+.leitsatz{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center}
+.leitsatz p{flex:1 1 480px;min-width:0;max-width:680px;margin:0;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-.02em}
+@media (min-width:768px){.leitsatz p{font-size:48px;line-height:1.1}}
+.leitsatz .w{color:rgba(255,255,255,.3);transition:color .6s var(--kurve)}
+.leitsatz .w.an{color:#fff}
+.leitsatz .w.gold.an{color:var(--gold)}
+.leitsatz img{flex:0 0 320px;width:320px;height:320px;object-fit:contain;filter:drop-shadow(0 0 40px rgba(155,120,255,.35))}
+
+/* Ablauf */
+.zwei{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.zwei>*{flex:1 1 420px;min-width:0}
+.schritte{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:24px}
+.schritte li{display:flex;gap:16px}
+.nr{flex:0 0 40px;height:40px;border-radius:999px;background:var(--gold);color:var(--nacht);font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(245,196,81,.6)}
+.schritte h3{font-size:20px;line-height:28px;font-weight:600;margin-bottom:4px}
+.schritte p{margin:0;color:var(--text2)}
+.bilder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bilder img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
+.bilder .breit{grid-column:span 2;aspect-ratio:16/8}
+.handy{display:flex;justify-content:center}
+.handy video{width:280px;aspect-ratio:9/16;object-fit:cover;border-radius:32px;border:8px solid #000;box-shadow:0 24px 64px rgba(0,0,0,.5),0 0 0 2px var(--rand)}
+
+/* Pakete */
+.pakete{align-items:stretch}
+.paket{background:var(--creme);color:var(--dunkel);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:24px;position:relative}
+.paket.top{background:var(--creme2);box-shadow:0 0 0 3px var(--gold),0 0 64px rgba(245,196,81,.45)}
+.paket .marke-top{position:absolute;top:-14px;left:32px;background:var(--gold);color:var(--nacht);font-size:12px;line-height:16px;font-weight:700;padding:4px 12px;border-radius:999px}
+.paket h3{font-size:20px;line-height:28px;font-weight:600}
+.preis{margin:8px 0 0;font-size:48px;line-height:1;font-weight:700}
+.preis-info{margin:8px 0 0;font-size:14px;line-height:20px;color:#5B6657}
+.paket ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;color:#3A4636;flex-grow:1}
+.paket li{display:flex;gap:8px}
+.paket li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;background:var(--rot);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32z'/%3E%3C/svg%3E") center/contain no-repeat}
+.klein{margin:32px 0 0;text-align:center;font-size:14px;line-height:20px;color:var(--text2)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:12px;color:var(--dunkel)}
+.faq details{background:var(--creme);border-radius:16px;padding:20px 24px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:18px;line-height:28px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq .plus{font-size:24px;color:var(--rot);transition:transform .5s var(--kurve)}
+.faq details[open] .plus{transform:rotate(45deg)}
+.faq p{margin:12px 0 0;color:var(--dunkel2)}
+
+/* Schluss */
+.schluss{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center}
+.schluss img{flex:0 0 240px;width:240px;height:240px;object-fit:contain;transform:scaleX(-1)}
+@media (max-width:640px){.schluss img{display:none}}
+.schluss>div{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.schluss h2 span{color:var(--gold)}
+
+/* Fußzeile */
+footer{padding:40px 0;background:var(--nacht3);color:var(--text2);font-size:14px;line-height:20px}
+.fuss{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.fuss nav{display:flex;flex-wrap:wrap;gap:24px}
+.fuss a{color:var(--text2)}
+.fuss a:hover{color:var(--gold)}
+
+/* Textseiten (Impressum usw.) */
+.seite{padding:160px 0 96px}
+.text{max-width:800px}
+.text h1{font-size:36px;line-height:40px;font-weight:700;margin-bottom:32px}
+.text h2{font-size:24px;line-height:32px;font-weight:600;margin:48px 0 12px}
+.text h3{font-size:18px;line-height:28px;font-weight:600;margin:24px 0 8px}
+.text p,.text li{color:var(--text2)}
+.text strong{color:#fff}
+.platzhalter{background:rgba(217,58,34,.25);color:#fff;border-radius:4px;padding:0 4px}
+.kasten{background:var(--creme);color:var(--dunkel);border-radius:24px;padding:32px;margin:32px 0}
+.kasten p,.kasten li{color:var(--dunkel2)}
+.kasten h2,.kasten h3{color:var(--dunkel);margin-top:0}
+.kasten strong{color:var(--dunkel)}
+.schritt-bild{border-radius:16px;margin:16px 0;border:1px solid var(--rand)}
+.tabelle{width:100%;border-collapse:collapse;margin:16px 0}
+.tabelle th,.tabelle td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rand);color:var(--text2);vertical-align:top}
+.tabelle th{color:#fff;font-weight:600}
+kbd{font-family:inherit;font-size:14px;font-weight:600;background:var(--creme);color:var(--dunkel);border-radius:8px;padding:2px 8px;box-shadow:0 2px 0 #b9b19c}
+
+/* Einblenden beim Scrollen */
+.rein{opacity:0;transform:translateY(32px);transition:opacity .7s var(--kurve),transform .7s var(--kurve)}
+.rein.da{opacity:1;transform:none}
+.no-js .rein{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rein{transform:none;transition:opacity .4s linear}
+  .btn,.karte,.faq .plus,.leitsatz .w{transition:none}
+  .btn:hover,.karte:hover{transform:none}
+}
+
+@media (max-width:640px){.leitsatz img{flex-basis:200px;width:200px;height:200px}}
+
+@media (max-width:640px){.text h1{font-size:30px;line-height:36px;overflow-wrap:break-word;hyphens:auto}}
+
+/* Inhalte: 3 Spalten ab breitem Bildschirm */
+@media (min-width:1000px){.raster-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Handy 16.12.: kompaktere Abstände, Bilder größer */
+@media (max-width:640px){
+  section{padding:64px 0}
+  .wrap{padding:0 16px}
+  .kopf{margin-bottom:32px}
+  .hero{min-height:640px}
+  .hero-bild{object-position:50% center}
+  .hero-inhalt{padding-top:112px;padding-bottom:64px}
+  .karte img{aspect-ratio:16/10}
+  .zwei{gap:48px}
+  .handy video{width:240px}
+  .faq details{padding:16px}
+  .faq summary{font-size:16px;line-height:24px}
+}
+
+/* Fahrplan */
+.fahrplan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.fahrplan li{position:relative;display:flex;gap:24px;padding-bottom:32px}
+.fahrplan li::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--rand)}
+.fahrplan li:last-child::before{display:none}
+.fp-punkt{flex:0 0 24px;height:24px;border-radius:999px;border:2px solid var(--gold);background:var(--nacht);margin-top:4px;position:relative;z-index:1}
+.fahrplan .jetzt .fp-punkt{background:var(--gold);box-shadow:0 0 16px rgba(245,196,81,.7)}
+.fp-zeit{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--gold)}
+.fahrplan h3{font-size:20px;line-height:28px;font-weight:600;margin:4px 0}
+.fahrplan p{margin:0;color:var(--text2)}
+
+/* Newsletter */
+.anmelden{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px}
+.anmelden>label{font-size:14px;line-height:20px;font-weight:600}
+.feldreihe{display:flex;flex-wrap:wrap;gap:8px}
+.feldreihe input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:12px 16px;border:2px solid #3A4A78;border-radius:999px;background:#fff;color:var(--dunkel);transition:border-color .3s var(--kurve)}
+.feldreihe input:focus-visible{outline:none;border-color:var(--gold)}
+.feldreihe input[aria-invalid="true"]{border-color:var(--rot)}
+.haken{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--text2);cursor:pointer}
+.haken input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--gold)}
+.meldung{margin:0;min-height:20px;font-size:14px;line-height:20px}
+.meldung.fehler{color:#FF9B8A}
+.meldung.ok{color:var(--gold)}
+.anmelden button[disabled]{opacity:.6;cursor:wait;transform:none}
+
+/* Spielname über der Hauptüberschrift (Teil der h1 für Suchmaschinen) */
+.hero h1 small{display:block;margin-bottom:12px;font-size:18px;line-height:28px;font-weight:600;letter-spacing:.04em;color:#E6EAF5}
