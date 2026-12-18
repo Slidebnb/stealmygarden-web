@@ -231,3 +231,5 @@ kbd{font-family:inherit;font-size:14px;font-weight:600;background:var(--creme);c
 .nav-knoepfe{display:flex;gap:8px;align-items:center}
 @media (max-width:480px){.nav-knoepfe .btn-klein{padding:8px 11px;font-size:13px;white-space:nowrap}.nav-knoepfe{gap:6px}.marke{font-size:0;gap:0}.nav-leiste{justify-content:space-between}}
 @media (max-width:360px){.nav-knoepfe .btn-klein{padding:7px 8px;font-size:12px}.nav-knoepfe{gap:4px}.nav-leiste{padding-left:8px;padding-right:8px}}
+
+.sprache{display:inline-block;margin-top:12px;font-size:14px;line-height:20px;color:#fff;opacity:.9;text-decoration:underline;text-underline-offset:3px}.sprache:hover{color:var(--gold)}

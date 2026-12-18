@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://stealmygarden.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/"/>
+  </url>
+  <url>
+    <loc>https://stealmygarden.com/en/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/"/>
   </url>
   <url>
     <loc>https://stealmygarden.com/patchnotes.html</loc>
     <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/patchnotes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/patchnotes.html"/>
+  </url>
+  <url>
+    <loc>https://stealmygarden.com/en/patchnotes.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/patchnotes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/patchnotes.html"/>
   </url>
 </urlset>

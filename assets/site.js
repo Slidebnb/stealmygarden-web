@@ -63,35 +63,53 @@ document.documentElement.classList.remove("no-js");
   var knopf = form.querySelector('button[type="submit"]');
   var meldung = form.querySelector("#meldung");
   function zeige(text, art) { meldung.textContent = text; meldung.className = "meldung " + art; }
+  var en = (document.documentElement.lang || "").indexOf("en") === 0;
+  var T = en ? {
+    mail: "Please enter a valid email address, for example name@example.com.",
+    haken: "Please tick the box so we are allowed to email you.",
+    fehlt: "Sign-up is not set up yet. Please try again soon.",
+    sendet: "Sending …",
+    ok: "Almost done: we sent you an email. Please click the confirmation link in it.",
+    netz: "Sending failed. Please check your connection and try again.",
+    knopf: "Sign up"
+  } : {
+    mail: "Bitte gib eine gültige E-Mail Adresse ein, zum Beispiel name@beispiel.de.",
+    haken: "Bitte setze den Haken, damit wir dir schreiben dürfen.",
+    fehlt: "Die Anmeldung ist noch nicht eingerichtet. Bitte versuche es bald noch einmal.",
+    sendet: "Wird gesendet …",
+    ok: "Fast geschafft: Wir haben dir eine Mail geschickt. Bitte klicke dort auf den Bestätigungslink.",
+    netz: "Das Senden hat nicht geklappt. Bitte prüfe deine Verbindung und versuche es noch einmal.",
+    knopf: "Eintragen"
+  };
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var wert = mail.value.trim();
     mail.removeAttribute("aria-invalid");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(wert)) {
       mail.setAttribute("aria-invalid", "true");
-      zeige("Bitte gib eine gültige E-Mail Adresse ein, zum Beispiel name@beispiel.de.", "fehler");
+      zeige(T.mail, "fehler");
       mail.focus();
       return;
     }
     if (!haken.checked) {
-      zeige("Bitte setze den Haken, damit wir dir schreiben dürfen.", "fehler");
+      zeige(T.haken, "fehler");
       haken.focus();
       return;
     }
     if (form.action.indexOf("[[") !== -1) {
-      zeige("Die Anmeldung ist noch nicht eingerichtet. Bitte versuche es bald noch einmal.", "fehler");
+      zeige(T.fehlt, "fehler");
       return;
     }
     knopf.disabled = true;
-    knopf.textContent = "Wird gesendet …";
+    knopf.textContent = T.sendet;
     fetch(form.action, { method: "POST", body: new FormData(form), mode: "no-cors" })
       .then(function () {
         form.reset();
-        zeige("Fast geschafft: Wir haben dir eine Mail geschickt. Bitte klicke dort auf den Bestätigungslink.", "ok");
+        zeige(T.ok, "ok");
       })
       .catch(function () {
-        zeige("Das Senden hat nicht geklappt. Bitte prüfe deine Verbindung und versuche es noch einmal.", "fehler");
+        zeige(T.netz, "fehler");
       })
-      .finally(function () { knopf.disabled = false; knopf.textContent = "Eintragen"; });
+      .finally(function () { knopf.disabled = false; knopf.textContent = T.knopf; });
   });
 })();
