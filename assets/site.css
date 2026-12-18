@@ -228,3 +228,5 @@ kbd{font-family:inherit;font-size:14px;font-weight:600;background:var(--creme);c
 
 /* Spielname über der Hauptüberschrift (Teil der h1 für Suchmaschinen) */
 .hero h1 small{display:block;margin-bottom:12px;font-size:18px;line-height:28px;font-weight:600;letter-spacing:.04em;color:#E6EAF5}
+.nav-knoepfe{display:flex;gap:8px;align-items:center}
+@media (max-width:480px){.nav-knoepfe .btn-klein{padding:8px 14px}.marke{font-size:0;gap:0}.nav-leiste{justify-content:space-between}}
