@@ -41,6 +41,16 @@
 @media (min-width:768px){.k-uhr h2{font-size:48px;line-height:1.1}}
 .k-uhr .lead{max-width:600px;color:#E6EAF5}
 
+/* Frei bauen: Videos im Wechsel mit Text */
+.k-tiefe{padding:96px 0;background:var(--nacht2)}
+.k-tiefe .h2{margin:8px 0 48px}
+.k-tiefe-zeile{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin-top:48px}
+@media (min-width:801px){.k-tiefe-zeile{grid-template-columns:3fr 2fr;gap:48px}.k-tiefe-umgedreht{grid-template-columns:2fr 3fr}.k-tiefe-umgedreht .k-tiefe-video{order:2}}
+.k-tiefe-video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;box-shadow:0 16px 48px rgba(0,0,0,.45);background:var(--nacht3)}
+.k-tiefe-zeile h3{font-size:28px;line-height:36px;font-weight:700;margin:0 0 12px;color:#fff}
+.k-tiefe-zeile p{margin:0;color:var(--text2);font-size:18px;line-height:28px}
+@media (max-width:640px){.k-tiefe{padding:64px 0}.k-tiefe-zeile{margin-top:32px}.k-tiefe-zeile h3{font-size:24px;line-height:32px}}
+
 /* Filmband */
 .k-film{padding:96px 0;background:var(--nacht3)}
 .k-film-kopf{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
