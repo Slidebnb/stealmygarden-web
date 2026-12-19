@@ -57,7 +57,7 @@
 .k-film-band{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 24px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 @media (min-width:1248px){.k-film-band{padding-left:calc((100vw - 1152px)/2);padding-right:calc((100vw - 1152px)/2)}}
 .k-film-bild{flex:0 0 85vw;max-width:640px;margin:0;scroll-snap-align:center;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.45)}
-.k-film-bild img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(0.22,1,0.36,1)}
+.k-film-bild img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(0.22,1,0.36,1)}
 .k-film-bild:hover img{transform:scale(1.04)}
 .k-film-bild figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:12px;background:rgba(10,19,40,.85);font-size:14px;line-height:20px;color:var(--text2);display:flex;flex-direction:column}
 .k-film-bild figcaption b{color:#fff;font-size:16px;line-height:24px}
