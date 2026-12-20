@@ -24,4 +24,16 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/patchnotes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/patchnotes.html"/>
   </url>
+  <url>
+    <loc>https://stealmygarden.com/presse.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/press.html"/>
+  </url>
+  <url>
+    <loc>https://stealmygarden.com/en/press.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stealmygarden.com/presse.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stealmygarden.com/en/press.html"/>
+  </url>
 </urlset>
