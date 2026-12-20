@@ -40,6 +40,8 @@ section{padding:96px 0}
 .btn-rot:hover{background:var(--rot2);color:#fff}
 .btn-gold{background:var(--gold);color:var(--nacht)}
 .btn-gold:hover{background:var(--gold2);color:var(--nacht)}
+.btn-ks{background:#05ce78;color:#fff}
+.btn-ks:hover{background:#04b469;color:#fff}
 .btn-glas{background:rgba(15,27,51,.6);border-color:rgba(255,255,255,.5);color:#fff}
 .btn-glas:hover{color:#fff;border-color:#fff}
 .btn-linie{border-color:var(--dunkel);color:var(--dunkel)}
